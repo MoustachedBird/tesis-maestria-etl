@@ -72,3 +72,8 @@ logs/
 
 # --- Data Archive (backups, one-time files) ---
 data/archive/
+
+# --- Analisis versionado ---
+# Reportes agregados que se generan en indominus y se leen en la Mac.
+# Va al final para ganarle a `*.csv` de arriba.
+!analysis/**/*.csv

@@ -1500,6 +1500,43 @@ Línea base medida el 2026-07-30 (post nearest-first) en
 
 ---
 
+## Perfil para el muestreo (`scripts/sampling_profile.py`)
+
+Lo que hace falta para repartir la muestra de `verificacion_cierre.md` §4.4,
+sobre la misma población y los mismos estratos que `agente muestrear`
+(importa `FILTRO_POBLACION` y `ESTRATOS` de `muestreo.py`, así que no pueden
+divergir). No ajusta distribuciones con nombre: eso es del modelo de
+supervivencia.
+
+- **Distribuciones empíricas** por estrato de la edad, los meses sin
+  aparecer, `dias_alta_a_primera` y el año de alta: cuantiles, momentos,
+  asimetría, curtosis e histogramas.
+- **Calidad de la fecha de alta por negocio**, contra silver: `confiable`
+  (una sola fecha en todos los cortes), `inestable` (INEGI le dio varias),
+  `inconsistente` (apareció antes del alta o tuvo una fecha posterior a su
+  corte), `sin_fecha`.
+- **Amontonamiento**: índice de enero y Whipple de años, por estrato y por
+  formato de `fecha_alta_str`.
+- **Celdas estrato × cuartil de edad** y tres repartos: proporcional, Neyman
+  y precisión por celda (con corrección por población finita e inflado por
+  indeterminados).
+
+```bash
+docker compose run --rm tools python scripts/sampling_profile.py
+docker compose run --rm tools python scripts/sampling_profile.py --n-total 3000 \
+    --p-estrato "cerrado|reocupado=0.3" --indeterminados 0.5
+docker compose run --rm tools python scripts/sampling_profile.py --sin-silver   # sin los dos barridos de silver
+```
+
+Solo lectura (una tabla temporal de sesión). La salida va a
+`analysis/sampling_profile/` —README.md con el reporte, `resumen.json` y un
+CSV por tabla— y **sí se versiona**: es la única carpeta de reportes en git
+(`.gitignore` la exceptúa de `*.csv`), para generarla en indominus y leerla
+en la Mac. Son agregados, nunca filas de negocios. Log:
+`data/etl_sampling_profile.log`.
+
+---
+
 ## Project Overview
 
 **Name:** `tesis-core` (v0.1.0)

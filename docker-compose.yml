@@ -214,6 +214,9 @@ services:
       - ./alembic:/app/alembic
       - ./data:/app/data
       - ./logs:/app/logs
+      # Reportes de analisis que SI se versionan (scripts/sampling_profile.py):
+      # se generan en indominus, se suben a git y se leen en la Mac.
+      - ./analysis:/app/analysis
       # La configuracion de las herramientas, sin la cual corren con sus
       # defaults: sin estos, pytest ignora `--strict-markers` y trata cada
       # marcador como desconocido, y ruff pierde la config del proyecto.
